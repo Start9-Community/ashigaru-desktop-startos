@@ -1,6 +1,6 @@
 # Updating the upstream version
 
-This package wraps the Ashigaru Desktop Linux release from `linkinparkrulz/ashigaru-desktop`. It installs the upstream `Ashigaru-<version>-x86_64.AppImage` (Linux releases ship only as an AppImage from 1.5.0) into a LinuxServer Selkies webtop image. The AppImage is checked against the release's `SHA256SUMS`, which is pinned by its own hash, then unpacked with `--appimage-extract`.
+This package wraps the Ashigaru Desktop Linux release from `linkinparkrulz/ashigaru-desktop`. It installs the upstream `Ashigaru-<version>-<arch>.AppImage` for the build's target architecture into a LinuxServer Selkies webtop image. The AppImage is checked against the release's `SHA256SUMS`, which is pinned by its own hash, then unpacked with `--appimage-extract`.
 
 ## Determining the upstream version
 
@@ -17,7 +17,7 @@ This package wraps the Ashigaru Desktop Linux release from `linkinparkrulz/ashig
 - **Ashigaru Desktop**:
   1. Download the new release's `SHA256SUMS`, `MESSAGE.txt` and `RELEASE-BIP47-SIGNATURE.txt`.
   2. Confirm `RELEASE-BIP47-SIGNATURE.txt` names `Address: 1K8CDoBYWBuaeAhejLAk5hiACAgbbPnDCJ`, the `ASHIGARU_SIGNER` pinned in `Dockerfile`. If it names any other address, stop: the signing key has changed, and a new one must be confirmed out of band before it is pinned.
-  3. Run `sha256sum SHA256SUMS` and confirm it matches the `SHA256(SHA256SUMS):` line in `MESSAGE.txt`.
+  3. Run `sha256sum SHA256SUMS` and confirm it matches the `SHA256(SHA256SUMS):` line in `MESSAGE.txt`. Check that the release provides both the `x86_64` and `aarch64` AppImages listed in `SHA256SUMS`.
   4. Set `ARG ASHIGARU_VERSION` and `ARG ASHIGARU_SUMS_SHA256` in `Dockerfile` to the new version and that hash.
 
   The build verifies the signature against `ASHIGARU_SIGNER`, requires `MESSAGE.txt` to name the pinned tag, re-checks the hash against `MESSAGE.txt`, and checks the AppImage against `SHA256SUMS`, so a skipped step fails the build rather than shipping an unverified binary. The build downloads from the public release URL, so it fails while the upstream release is still a draft.

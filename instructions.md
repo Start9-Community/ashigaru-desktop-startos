@@ -20,13 +20,15 @@
 1. After install, StartOS posts a critical task **Set your desktop password**. Run it and save the generated `ashigaru` username and password in a password manager.
 2. Start the service and open the **Ashigaru Desktop** interface. Sign in with the username and password from step 1 when your browser asks.
 3. Ashigaru's welcome tour appears. Walk through it, then create or restore a wallet with **New / Restore**.
-4. To use your own node, open **Settings → Server** in Ashigaru and choose **Private Electrum Server**. Enter the address of your Electrum server (electrs or Fulcrum) as StartOS shows it on that service's interfaces page. Its Tor (`.onion`) address works through Ashigaru's built-in Tor.
+4. When Ashigaru asks you to choose a server, select a verified Dojo from Dojo Bay or choose **Private Electrum Server**. If you use your own Electrum server (electrs or Fulcrum), enter its Tor (`.onion`) address from that service's interfaces page in StartOS.
 
 ## Using Ashigaru Desktop
 
 ### Ashigaru Desktop interface
 
-This is the same Ashigaru you would run on a computer, displayed in your browser. The window fills your browser tab and follows it when you resize. If text looks too small on a high-resolution screen, pick a larger scaling in the Selkies sidebar on the left. Leaving the browser tab, or closing it, does not stop Ashigaru: mixing carries on on the server. Whenever the service restarts — a server reboot, an update, or a new desktop password — open your wallet again to resume mixing. If you quit Ashigaru from its own menu, it starts again by itself after a couple of seconds.
+The desktop follows your browser tab's size. If Ashigaru is cut off after resizing, enlarge the browser window: Ashigaru has a minimum window size. If text looks too small on a high-resolution screen, pick a larger scaling in the Selkies sidebar on the left.
+
+Closing the browser tab does not stop Ashigaru or interrupt mixing. After a service restart, Ashigaru can reopen wallets that were left open if **Load recent wallets** is on. Unlock protected wallets when prompted to resume mixing. If you quit Ashigaru from its own menu, it starts again after a couple of seconds.
 
 ### Links
 
@@ -34,7 +36,7 @@ Ashigaru can't open a website in your browser from the server. When you click a 
 
 ### Actions
 
-- **Set Desktop Password** — generates a new random password for the desktop sign-in and shows it. Run it if you lose the password or want to change it. Ashigaru restarts, so open your wallet again afterwards.
+- **Set Desktop Password** — generates a new random password for the desktop sign-in and shows it. Run it if you lose the password or want to change it. The desktop restarts; sign in with the new password.
 
 ### Updates
 
@@ -42,5 +44,4 @@ Ashigaru's in-app updater is switched off on StartOS. New versions arrive as Sta
 
 ## Limitations
 
-- **x86_64 servers only.** Ashigaru publishes its Linux build for x86_64 only.
 - **The backup contains your wallet.** Keep your seed phrase and passphrase backed up separately as well.
