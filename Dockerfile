@@ -12,9 +12,9 @@ ARG ASHIGARU_SUMS_SHA256=7eb86441f651164a4d2542beaeefa843bba2519f785cee77e4a5fd6
 # adds a "BIP47: <payment code>" line under the message it signs; only this
 # code's line is accepted there.
 ARG ASHIGARU_SIGNER=1K8CDoBYWBuaeAhejLAk5hiACAgbbPnDCJ
+ARG ASHIGARU_SIGNER_PAYMENT_CODE=PM8TJM51x2mDd85CzEgVc2y7vdyB3eBj93JVjVtCt6PZtmfzhFzYPMXYBXh28zthWhVKGjVQZPT1MKxGxEtfenLYEkuc5GhoWtMzQCF8c8mrckYFM7r1
 # The architecture being built, set by BuildKit: the release's AppImage for it is fetched
 ARG TARGETARCH
-ARG ASHIGARU_SIGNER_PAYMENT_CODE=PM8TJM51x2mDd85CzEgVc2y7vdyB3eBj93JVjVtCt6PZtmfzhFzYPMXYBXh28zthWhVKGjVQZPT1MKxGxEtfenLYEkuc5GhoWtMzQCF8c8mrckYFM7r1
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends ca-certificates curl python3-ecdsa && \
