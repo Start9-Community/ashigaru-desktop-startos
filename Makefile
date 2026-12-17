@@ -1,4 +1,4 @@
-ARCHES := x86
+ARCHES := x86 arm
 # overrides to s9pk.mk must precede the include statement
 JS_BUNDLE := rm -rf javascript && npx ncc build startos/index.ts -o javascript && chmod 755 javascript javascript/index.js
 

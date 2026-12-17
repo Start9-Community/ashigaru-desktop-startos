@@ -14,8 +14,8 @@ export const manifest = setupManifest({
   images: {
     main: {
       source: { dockerBuild: {} },
-      // Upstream publishes a Linux build for x86_64 only.
-      arch: ['x86_64'],
+      // Upstream publishes a Linux AppImage for each.
+      arch: ['x86_64', 'aarch64'],
       emulateMissing: false,
     },
   },

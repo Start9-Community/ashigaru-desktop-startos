@@ -2,17 +2,19 @@
 # Stage 1: fetch and verify the Ashigaru Linux release
 FROM debian:trixie-slim AS ashigaru-fetch
 
-ARG ASHIGARU_VERSION=1.5.1
+ARG ASHIGARU_VERSION=2.0.1
 # SHA256 of the release's SHA256SUMS file, as attested in its MESSAGE.txt and
 # covered by RELEASE-BIP47-SIGNATURE.txt. Pinning it here means a re-uploaded
 # SHA256SUMS or AppImage fails the build instead of being trusted.
-ARG ASHIGARU_SUMS_SHA256=d29150ece65bf878a0e4ae5b08d66342d5ea16c76b672b165000f79e2e13f225
+ARG ASHIGARU_SUMS_SHA256=7eb86441f651164a4d2542beaeefa843bba2519f785cee77e4a5fd6983dc53ce
 # Notification address of linkinparkrulz's release-signing BIP47 payment code,
 # and the payment code itself. Ashigaru's BIP47 signer (as Ashigaru Mobile's)
 # adds a "BIP47: <payment code>" line under the message it signs; only this
 # code's line is accepted there.
 ARG ASHIGARU_SIGNER=1K8CDoBYWBuaeAhejLAk5hiACAgbbPnDCJ
 ARG ASHIGARU_SIGNER_PAYMENT_CODE=PM8TJM51x2mDd85CzEgVc2y7vdyB3eBj93JVjVtCt6PZtmfzhFzYPMXYBXh28zthWhVKGjVQZPT1MKxGxEtfenLYEkuc5GhoWtMzQCF8c8mrckYFM7r1
+# The architecture being built, set by BuildKit: the release's AppImage for it is fetched
+ARG TARGETARCH
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends ca-certificates curl python3-ecdsa && \
@@ -82,7 +84,8 @@ WORKDIR /tmp/ashigaru
 # FUSE, and runs only once the signature and checksums have passed. usr/ holds the jpackage
 # image, so the launcher lands at /opt/Ashigaru/bin/Ashigaru.
 RUN base="https://github.com/linkinparkrulz/ashigaru-desktop/releases/download/v${ASHIGARU_VERSION}" && \
-    appimage="Ashigaru-${ASHIGARU_VERSION}-x86_64.AppImage" && \
+    case "${TARGETARCH:-amd64}" in amd64) arch=x86_64 ;; arm64) arch=aarch64 ;; *) echo "no Ashigaru AppImage for ${TARGETARCH}" >&2; exit 1 ;; esac && \
+    appimage="Ashigaru-${ASHIGARU_VERSION}-${arch}.AppImage" && \
     curl -fsSLO "${base}/SHA256SUMS" && \
     curl -fsSLO "${base}/MESSAGE.txt" && \
     curl -fsSLO "${base}/RELEASE-BIP47-SIGNATURE.txt" && \

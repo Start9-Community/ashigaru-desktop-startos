@@ -40,14 +40,14 @@
 
 One image, built here in three stages:
 
-1. A Debian builder downloads the upstream x86_64 AppImage, the only Linux build upstream publishes, and verifies it. It first checks `RELEASE-BIP47-SIGNATURE.txt`: the signed text must be exactly `MESSAGE.txt`, and the signature must recover to the pinned `ASHIGARU_SIGNER` address (Bitcoin signed-message verification, done by a short script over Debian's `python3-ecdsa`). Then `MESSAGE.txt` must name the pinned tag, the hash of `SHA256SUMS` must match both the value pinned in the Dockerfile and the one `MESSAGE.txt` attests, and the AppImage must match `SHA256SUMS`. Only then does it run the AppImage's `--appimage-extract` and move the jpackage image inside it to `/opt/Ashigaru`.
+1. A Debian builder downloads the upstream AppImage for the target architecture and verifies it. It first checks `RELEASE-BIP47-SIGNATURE.txt`: the signed text must match `MESSAGE.txt` with or without the pinned BIP47 payment-code line, and the signature must recover to the pinned `ASHIGARU_SIGNER` address. Then `MESSAGE.txt` must name the pinned tag, the hash of `SHA256SUMS` must match both the value pinned in the Dockerfile and the one `MESSAGE.txt` attests, and the AppImage must match `SHA256SUMS`. Only then does it run the AppImage's `--appimage-extract` and move the jpackage image inside it to `/opt/Ashigaru`.
 2. A digest-pinned LinuxServer Selkies webtop supplies the desktop. Its catch-all Openbox rule that maximises every window is removed (see [Window sizing](#window-sizing)).
 3. A `FROM scratch` flatten collapses the result into a single layer.
 
 | Property      | Value                                                             |
 | ------------- | ----------------------------------------------------------------- |
 | Image         | Built from this repo's `Dockerfile`                               |
-| Architectures | x86_64 only                                                       |
+| Architectures | x86_64, aarch64                                                    |
 | Entrypoint    | The base image's `/init`, via `sdk.useEntrypoint()` + `runAsInit` |
 | Memory        | Ashigaru's JVM heap is capped at 1 GiB by the upstream launcher   |
 | StartOS       | At least the manifest's `osVersion`, which start-sdk sets         |
@@ -110,7 +110,7 @@ The autostart hook sets `updateCheckConsent` to `false` in Ashigaru's config whe
 
 ## Dependencies
 
-None. Ashigaru connects to the Bitcoin network itself, through public Electrum servers, Dojo Bay, or a server the user enters in **Settings → Server**, all over its own built-in Tor.
+None. The package does not configure Ashigaru's Electrum server.
 
 ## Network Access and Interfaces
 
@@ -137,7 +137,7 @@ One action, for the desktop login. Ashigaru's own settings live in its UI.
 Run it to set the first password, or to replace a lost or exposed one.
 
 - **What it changes:** `PASSWORD` in `store.json`.
-- **Cost:** the write re-runs `main`, so the desktop and Ashigaru restart. Ashigaru does not reopen wallets on launch, so an active mix stops until the user opens the wallet again.
+- **Cost:** the desktop and Ashigaru restart, interrupting any active mix.
 - **Repeat safety:** safe to run again; each run makes a new password and the old one stops working.
 - **Outputs:** the username (`ashigaru`) and the new password.
 
@@ -167,12 +167,9 @@ The check reports whether Selkies is serving, not whether Ashigaru has finished 
 
 ## Limitations and Differences
 
-1. **x86_64 only.** Upstream publishes a Linux build for x86_64 only.
-2. **Unofficial, prebuilt, single-maintainer.** The binary comes from the `linkinparkrulz` GitHub account, not the Ashigaru project. Its signature and checksums are verified; its build from source is not.
-3. **A desktop application in a browser.** Latency, clipboard and window behavior are Selkies', not Ashigaru's. Links cannot open in the viewer's browser directly; they are copied and shown instead.
-4. **The in-app updater is off by default.** Turning it on downloads releases but cannot install them into the image.
-5. **Mixing stops on every restart.** Ashigaru does not reopen wallets when it launches, so after a server reboot, a service update or a password change, mixing resumes only once the user opens the wallet again.
-6. **No StartOS dependency wiring yet.** Using a node on the same server means typing its Electrum address into Ashigaru by hand.
+1. **Unofficial, prebuilt, single-maintainer.** The binary comes from the `linkinparkrulz` GitHub account, not the Ashigaru project. Its signature and checksums are verified; its build from source is not.
+2. **A desktop application in a browser.** The desktop follows the browser size, but Ashigaru still enforces its minimum window size. Links cannot open in the viewer's browser directly; they are copied and shown instead.
+3. **The in-app updater is off by default.** Turning it on downloads releases but cannot install them into the image.
 
 ---
 
@@ -183,6 +180,7 @@ package_id: ashigaru-desktop
 image: built from ./Dockerfile # debian fetch+verify stage + linuxserver selkies webtop, flattened
 architectures:
   - x86_64
+  - aarch64
 subcontainers:
   - ashigaru-sub
 volumes:
