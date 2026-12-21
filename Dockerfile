@@ -206,6 +206,19 @@ ENV \
   __GL_SYNC_TO_VBLANK=0 \
   TITLE=Selkies
 
+# Streaming tuned for a wallet, not games: no virtual gamepads or their
+# LD_PRELOAD (the base image skips that setup whenever NO_GAMEPAD is set), 15
+# frames a second instead of 60 (a viewer can raise it to 30 in the sidebar),
+# a shorter paint-over burst, and no audio capture until a viewer turns audio
+# on. Measured on x86 with a viewer connected, this about halves the CPU the
+# stream takes. The Umbrel and Archipelago image is built on this one, so
+# these apply there too.
+ENV \
+  NO_GAMEPAD=true \
+  SELKIES_FRAMERATE="15,8-30" \
+  SELKIES_VIDEO_PAINTOVER_BURST_FRAMES="2,1-30" \
+  SELKIES_AUDIO_ON_START=false
+
 # Add local files
 COPY --chmod=755 root/ /
 

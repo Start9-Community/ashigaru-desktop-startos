@@ -76,7 +76,9 @@ JavaFX opens links (block explorer, exposure check) through GIO, which runs the 
 
 ### Stream quality
 
-Selkies streams H.264 by default at CRF 25 with 4:2:0 chroma, which blurs Ashigaru's small coloured text. The package sets `SELKIES_VIDEO_FULLCOLOR=true` (4:4:4) and `SELKIES_VIDEO_CRF=18,5-50` (starts at 18, adjustable from the Selkies sidebar). Paint-over for static screens stays on at its defaults.
+Selkies streams H.264 by default at CRF 25 with 4:2:0 chroma, which blurs Ashigaru's small coloured text. The package sets `SELKIES_VIDEO_FULLCOLOR=true` (4:4:4) and `SELKIES_VIDEO_CRF=18,5-50` (starts at 18, adjustable from the Selkies sidebar). Paint-over for static screens stays on, with a burst of 2 frames instead of 5.
+
+Selkies is set up for games by default: 60 frames a second, virtual gamepads and audio from the start. The Dockerfile sets `SELKIES_FRAMERATE=15,8-30` (starts at 15, adjustable up to 30 from the Selkies sidebar), `SELKIES_VIDEO_PAINTOVER_BURST_FRAMES=2,1-30`, `SELKIES_AUDIO_ON_START=false` (audio stays off until a viewer turns it on; Ashigaru makes no sound) and `NO_GAMEPAD=true`, which makes the base image skip the virtual joystick devices and their `LD_PRELOAD`. The mouse pointer is drawn by the browser, so it stays smooth at 15 frames a second. With a viewer connected, this about halves the CPU the stream takes (x86, 4 cores: from 13.5–17.6% to 8.3–9.2% for a still desktop, and from 16.6–21.9% to 9.6–11.7% with the mouse moving); with no viewer, nothing changes.
 
 **The desktop is locked down.** Passwordless sudo, terminals, the remote command channel, external open helpers and the applications sidebar are disabled through the base image's environment. File upload and download stay on for wallet exports and BIP-329 labels.
 
