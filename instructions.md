@@ -19,7 +19,7 @@
 
 1. After install, StartOS posts a critical task **Set your desktop password**. Run it and save the generated `ashigaru` username and password in a password manager.
 2. Start the service and open the **Ashigaru Desktop** interface. Sign in with the username and password from step 1 when your browser asks.
-3. Ashigaru's welcome tour appears. Walk through it, then create or restore a wallet with **New / Restore**.
+3. Ashigaru's welcome tour appears. Walk through it, then create or restore a wallet with **New / Restore**. If you make a wallet from a new seed, Ashigaru automatically creates a PayNym when it can reach paynym.rs over Tor. The PayNym's name, picture and payment code are public even before you claim it. Restoring a wallet does not create a PayNym.
 4. When Ashigaru asks you to choose a server, select a verified Dojo from Dojo Bay or choose **Private Electrum Server**. If you use your own Electrum server (electrs or Fulcrum), enter its Tor (`.onion`) address from that service's interfaces page in StartOS.
 
 ## Using Ashigaru Desktop
