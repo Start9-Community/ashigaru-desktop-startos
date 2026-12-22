@@ -2,11 +2,11 @@
 # Stage 1: fetch and verify the Ashigaru Linux release
 FROM debian:trixie-slim AS ashigaru-fetch
 
-ARG ASHIGARU_VERSION=2.0.1
+ARG ASHIGARU_VERSION=2.1.0
 # SHA256 of the release's SHA256SUMS file, as attested in its MESSAGE.txt and
 # covered by RELEASE-BIP47-SIGNATURE.txt. Pinning it here means a re-uploaded
 # SHA256SUMS or AppImage fails the build instead of being trusted.
-ARG ASHIGARU_SUMS_SHA256=7eb86441f651164a4d2542beaeefa843bba2519f785cee77e4a5fd6983dc53ce
+ARG ASHIGARU_SUMS_SHA256=f94c99a36e0c12538576dfd237906d68dc13ef42c453e2e2cc9103b8e179d97e
 # Notification address of linkinparkrulz's release-signing BIP47 payment code,
 # and the payment code itself. Ashigaru's BIP47 signer (as Ashigaru Mobile's)
 # adds a "BIP47: <payment code>" line under the message it signs; only this
@@ -205,6 +205,19 @@ ENV \
   SHELL=/bin/bash \
   __GL_SYNC_TO_VBLANK=0 \
   TITLE=Selkies
+
+# Streaming tuned for a wallet, not games: no virtual gamepads or their
+# LD_PRELOAD (the base image skips that setup whenever NO_GAMEPAD is set), 15
+# frames a second instead of 60 (a viewer can raise it to 30 in the sidebar),
+# a shorter paint-over burst, and no audio capture until a viewer turns audio
+# on. Measured on x86 with a viewer connected, this about halves the CPU the
+# stream takes. The Umbrel and Archipelago image is built on this one, so
+# these apply there too.
+ENV \
+  NO_GAMEPAD=true \
+  SELKIES_FRAMERATE="15,8-30" \
+  SELKIES_VIDEO_PAINTOVER_BURST_FRAMES="2,1-30" \
+  SELKIES_AUDIO_ON_START=false
 
 # Add local files
 COPY --chmod=755 root/ /
