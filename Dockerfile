@@ -2,11 +2,11 @@
 # Stage 1: fetch and verify the Ashigaru Linux release
 FROM debian:trixie-slim AS ashigaru-fetch
 
-ARG ASHIGARU_VERSION=2.1.0
+ARG ASHIGARU_VERSION=2.1.1
 # SHA256 of the release's SHA256SUMS file, as attested in its MESSAGE.txt and
 # covered by RELEASE-BIP47-SIGNATURE.txt. Pinning it here means a re-uploaded
 # SHA256SUMS or AppImage fails the build instead of being trusted.
-ARG ASHIGARU_SUMS_SHA256=f94c99a36e0c12538576dfd237906d68dc13ef42c453e2e2cc9103b8e179d97e
+ARG ASHIGARU_SUMS_SHA256=a27af53ec1748dbd9d732c13d5f082f31454e4127f23a1d3db3f6f5d375387cb
 # Notification address of linkinparkrulz's release-signing BIP47 payment code,
 # and the payment code itself. Ashigaru's BIP47 signer (as Ashigaru Mobile's)
 # adds a "BIP47: <payment code>" line under the message it signs; only this
